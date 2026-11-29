@@ -11,17 +11,20 @@
       "import": "./dist/vue-seat-3d.js",
       "require": "./dist/vue-seat-3d.umd.cjs"
     },
-    "./dist/*": "./dist/*"
+    "./dist/*": "./dist/*",
+    "./style.css": "./dist/vue-seat-3d.css"
   },
   "files": [
     "dist",
-    "types"
+    "types",
+    "LICENSE"
   ],
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "test": "node test/seats.test.js",
-    "build:demo": "vite build --mode demo"
+    "build:demo": "vite build --mode demo",
+    "prepublishOnly": "npm test && npm run build"
   },
   "peerDependencies": {
     "vue": "^3.3.0",
@@ -49,5 +52,14 @@
   "license": "MIT",
   "sideEffects": [
     "*.css"
-  ]
+  ],
+  "author": "Bishal Bhattarai",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/stanbishal/vue-seat-3d.git"
+  },
+  "homepage": "https://stanbishal.github.io/vue-seat-3d/",
+  "bugs": {
+    "url": "https://github.com/stanbishal/vue-seat-3d/issues"
+  }
 }

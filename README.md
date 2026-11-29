@@ -13,7 +13,7 @@ npm i vue-seat-3d three
 <script setup>
 import { ref } from 'vue'
 import { SeatMap3D } from 'vue-seat-3d'
-import 'vue-seat-3d/dist/vue-seat-3d.css'
+import 'vue-seat-3d/style.css'
 
 const seats = ref(await api.getSeats())          // see "Seat data"
 const passengers = [{ id: 'p1', name: 'Alex Kim' }, { id: 'p2', name: 'Sam Lee' }]
