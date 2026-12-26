@@ -31,10 +31,12 @@ const duffel = { data: [{ cabins: [{ cabin_class: 'economy', rows: [
   { sections: [{ elements: [{ type: 'seat', designator: '12A', available_services: [{ id: 'ase_1', passenger_id: 'p1', total_amount: '15.00', total_currency: 'GBP' }], disclosures: ['Extra legroom'] }, { type: 'seat', designator: '12B', available_services: [] }] },
                 { elements: [{ type: 'seat', designator: '12C', available_services: [] }, { type: 'seat', designator: '12D', available_services: [] }] }] },
   { sections: [{ elements: [{ type: 'exit_row' }] }, { elements: [{ type: 'lavatory' }] }] },
+  { sections: [{ elements: [{ type: 'seat', designator: '14A', available_services: [] }] }] },
 ] }] }] }
 const d = fromDuffel(duffel)
 assert.deepEqual(d.layout, [2, 2])
 assert.deepEqual(d.seats.find((s) => s.id === '12A'), { id: '12A', cabin: 'economy', exit: false, available: true, price: 15, currency: 'GBP', features: ['extra_legroom'], notes: ['Extra legroom'], name: undefined, services: { p1: 'ase_1' } })
 assert.equal(d.seats.find((s) => s.id === '12B').available, false)
+assert.equal(d.seats.find((s) => s.id === '14A').exit, true) // exit markers in their own row -> next seat row
 
 console.log('seats tests passed')

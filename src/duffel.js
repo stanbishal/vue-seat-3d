@@ -13,15 +13,23 @@ export function fromDuffel(input, { segment = 0, passengerId } = {}) {
   const seats = []
   let layout = null, widest = 0
   for (const cabin of map.cabins) {
+    let exitAhead = false
     for (const row of cabin.rows ?? []) {
       const els = (row.sections ?? []).flatMap((s) => s.elements ?? [])
       const seatEls = els.filter((e) => e.type === 'seat')
+      // Exit markers often sit in a row of their own (no seats) just before the exit row:
+      // carry them to the next row that has seats, the row behind the door.
+      if (!seatEls.length) {
+        exitAhead ||= els.some((e) => e.type === 'exit_row')
+        continue
+      }
       // Layout = section sizes of the widest row made only of seats (that's the economy grid).
       const sizes = (row.sections ?? []).map((s) => (s.elements ?? []).length)
       const tot = sizes.reduce((a, b) => a + b, 0)
       if (seatEls.length === tot && tot > widest) { widest = tot; layout = sizes }
 
-      const exit = els.some((e) => e.type === 'exit_row')
+      const exit = exitAhead || els.some((e) => e.type === 'exit_row')
+      exitAhead = false
       const bassinet = els.some((e) => e.type === 'bassinet')
       for (const e of seatEls) {
         const all = e.available_services ?? []
