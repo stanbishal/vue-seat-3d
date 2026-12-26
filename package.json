@@ -1,7 +1,7 @@
 {
   "name": "vue-seat-3d",
-  "version": "0.1.2",
-  "description": "Realistic 3D aircraft seat selector for Vue 3",
+  "version": "0.1.3",
+  "description": "Realistic 3D aircraft seat selector for Vue 3, with a Duffel seat-map adapter",
   "type": "module",
   "main": "./dist/vue-seat-3d.umd.cjs",
   "module": "./dist/vue-seat-3d.js",

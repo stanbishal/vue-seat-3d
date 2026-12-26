@@ -11,6 +11,8 @@
 Realistic 3D aircraft seat selector for Vue 3 (three.js). First / business / premium / economy cabins, prices,
 per-passenger assignment, "seat us together", live availability, keyboard + screen-reader support and a 2D fallback.
 
+Works with seat data from any API, and has a ready-made adapter for **[Duffel](https://duffel.com) seat maps** — see [Using Duffel](#using-duffel).
+
 ```bash
 npm i vue-seat-3d three
 ```
@@ -41,6 +43,17 @@ const assignments = ref({})                      // { p1: '12A', p2: '12B' }
 
 Or register globally: `app.use(VueSeat3D)` (default export) and use `<SeatMap3D>` anywhere.
 
+## Using Duffel
+
+Pass the response of Duffel's `GET /air/seat_maps?offer_id=…` (proxied through your backend) to `fromDuffel`:
+
+```js
+import { fromDuffel } from 'vue-seat-3d'
+const res = await fetch(`/api/seat-maps?offer=${offerId}`).then((r) => r.json())   // your backend proxies Duffel
+const { seats, layout } = fromDuffel(res.data, { passengerId })  // prices for that passenger
+// each seat has seat.services[passengerId] -> the Duffel service id to add to the order
+```
+
 ## Seat data
 
 One array, usually mapped from your API. It drives rows, cabins, gaps (no row 13, galleys), prices and exits.
@@ -69,15 +82,6 @@ One array, usually mapped from your API. It drives rows, cabins, gaps (no row 13
 
 `layout` sets the plane's seat columns per side of each aisle: `[3,3]` A320/737, `[2,3]` A220, `[3,3,3]` 787, `[3,4,3]` 777.
 Economy seats sit on that grid (a missing seat leaves a gap); business/first seats spread evenly across their block.
-
-### Duffel
-
-```js
-import { fromDuffel } from 'vue-seat-3d'
-const res = await fetch(`/api/seat-maps?offer=${offerId}`).then((r) => r.json())   // your backend proxies Duffel
-const { seats, layout } = fromDuffel(res.data, { passengerId })  // prices for that passenger
-// each seat has seat.services[passengerId] -> the Duffel service id to add to the order
-```
 
 ### No API yet? Generate a sample cabin
 
