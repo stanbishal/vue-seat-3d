@@ -1,5 +1,13 @@
 # vue-seat-3d
 
+[![npm](https://img.shields.io/npm/v/vue-seat-3d)](https://www.npmjs.com/package/vue-seat-3d)
+[![CI](https://github.com/stanbishal/vue-seat-3d/actions/workflows/ci.yml/badge.svg)](https://github.com/stanbishal/vue-seat-3d/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/vue-seat-3d)](LICENSE)
+
+**[Live demo →](https://stanbishal.github.io/vue-seat-3d/)**
+
+[![vue-seat-3d demo](https://raw.githubusercontent.com/stanbishal/vue-seat-3d/main/docs/demo.png)](https://stanbishal.github.io/vue-seat-3d/)
+
 Realistic 3D aircraft seat selector for Vue 3 (three.js). First / business / premium / economy cabins, prices,
 per-passenger assignment, "seat us together", live availability, keyboard + screen-reader support and a 2D fallback.
 
@@ -11,18 +19,23 @@ npm i vue-seat-3d three
 
 ```vue
 <script setup>
-import { ref } from 'vue'
+import { ref, onMounted } from 'vue'
 import { SeatMap3D } from 'vue-seat-3d'
 import 'vue-seat-3d/style.css'
 
-const seats = ref(await api.getSeats())          // see "Seat data"
+const seats = ref([])                            // see "Seat data"
+const loading = ref(true)
+onMounted(async () => {
+  seats.value = await api.getSeats()
+  loading.value = false
+})
 const passengers = [{ id: 'p1', name: 'Alex Kim' }, { id: 'p2', name: 'Sam Lee' }]
 const assignments = ref({})                      // { p1: '12A', p2: '12B' }
 </script>
 
 <template>
   <SeatMap3D v-model:assignments="assignments" :seats="seats" :layout="[3, 3]"
-             :passengers="passengers" show-summary style="height: 640px" />
+             :passengers="passengers" :loading="loading" show-summary style="height: 640px" />
 </template>
 ```
 
@@ -150,21 +163,8 @@ map.value.clear()
 npm run dev         # demo with controls (aircraft presets, cabins, passengers, live updates)
 npm test            # seat logic + Duffel adapter
 npm run build       # library -> dist/
-npm run build:demo  # static demo site -> dist-demo/ (deploy anywhere for your portfolio)
-npm publish         # when ready (check the package name is free on npm first)
+npm run build:demo  # static demo site -> dist-demo/
 ```
-
-### Put the demo online
-
-This folder is ready to be its own repo. `.github/workflows/pages.yml` builds the demo and publishes it to GitHub Pages on every push to `main`:
-
-```bash
-git init && git add . && git commit -m "vue-seat-3d"
-gh repo create vue-seat-3d --public --source . --push
-# then GitHub → Settings → Pages → Source: GitHub Actions
-```
-
-Your demo will be at `https://<you>.github.io/vue-seat-3d/`. Netlify/Vercel also work: build command `npm run build:demo`, output `dist-demo`.
 
 ## Performance
 

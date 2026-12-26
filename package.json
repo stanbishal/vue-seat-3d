@@ -1,6 +1,6 @@
 {
   "name": "vue-seat-3d",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Realistic 3D aircraft seat selector for Vue 3",
   "type": "module",
   "main": "./dist/vue-seat-3d.umd.cjs",
